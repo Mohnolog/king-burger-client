@@ -13,7 +13,8 @@ import axios from "axios";
 import Payment from "./pages/Payment/Payment";
 
 function App() {
-  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "http://localhost:3000";
+  // const url = import.meta.env.VITE_REACT_APP_BASE_URL || "http://localhost:3000";
+const url = "https://ton-backend.onrender.com"; // 👈 Mets l'URL exacte de ton serveur Render ici
 
   // --- Authentification Client ---
   const [token, setToken] = useState(Cookies.get("token") || null);
@@ -41,11 +42,19 @@ function App() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        // Adapte l'URL si ton endpoint est /api/products/list
-        const { data } = await axios.get(`${url}/api/products`);
-        setProducts(data.data || data || []);
+        let res;
+        // Teste /api/products, et bascule sur /api/products/list si nécessaire
+        try {
+          res = await axios.get(`${url}/api/products`);
+        } catch {
+          res = await axios.get(`${url}/api/products/list`);
+        }
+
+        const dataArray = res.data.data || res.data.products || res.data;
+        console.log("Données brutes reçues du serveur :", dataArray);
+        setProducts(Array.isArray(dataArray) ? dataArray : []);
       } catch (error) {
-        console.error("Erreur chargement produits :", error);
+        console.error("Erreur de chargement des produits :", error);
       } finally {
         setIsLoading(false);
       }
@@ -56,10 +65,21 @@ function App() {
 
   const safeProducts = Array.isArray(products) ? products : [];
 
-  // Filtrage insensible à la casse et tolérant aux pluriels
-  const burgersList = safeProducts.filter((p) => p.category?.toLowerCase().includes("burger"));
-  const drinksList = safeProducts.filter((p) => p.category?.toLowerCase().includes("drink"));
-  const sidesList = safeProducts.filter((p) => p.category?.toLowerCase().includes("side") || p.category?.toLowerCase().includes("accompagnement"));
+  // Filtrage flexible tolérant aux variations de clés (category/type) et de langues
+  const burgersList = safeProducts.filter((p) => {
+    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
+    return cat.includes("burger") || cat.includes("plat") || cat.includes("dish");
+  });
+
+  const drinksList = safeProducts.filter((p) => {
+    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
+    return cat.includes("drink") || cat.includes("boisson");
+  });
+
+  const sidesList = safeProducts.filter((p) => {
+    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
+    return cat.includes("side") || cat.includes("accompagnement") || cat.includes("frite");
+  });
 
   const addToCart = (itemId) => {
     setCartItems((prev) => ({
@@ -92,7 +112,7 @@ function App() {
   };
 
   return isLoading ? (
-    <main>
+    <main style={{ padding: "2rem", textAlign: "center" }}>
       <p>Chargement des produits...</p>
     </main>
   ) : (
@@ -106,76 +126,74 @@ function App() {
           setUser={setUser} 
           userType={userType} 
         />
- <Routes>
-  <Route
-    path="/"
-    element={
-      <Home
-        url={url}
-        burgersList={burgersList}
-        drinksList={drinksList}
-        sidesList={sidesList}
-        cartItems={cartItems}
-        addToCart={addToCart}
-        removeFromCart={removeFromCart}
-        setCartItems={setCartItems}
-        getTotalCartAmount={getTotalCartAmount}
-      />
-    }
-  />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Home
+                url={url}
+                burgersList={burgersList}
+                drinksList={drinksList}
+                sidesList={sidesList}
+                cartItems={cartItems}
+                addToCart={addToCart}
+                removeFromCart={removeFromCart}
+                setCartItems={setCartItems}
+                getTotalCartAmount={getTotalCartAmount}
+              />
+            }
+          />
 
-  {/* ROUTE 1 : Pour le bouton "Validez votre sélection" (/order) */}
-  <Route
-    path="/order"
-    element={
-      <PlaceOrder
-        cartItems={cartItems}
-        products={products}
-        getTotalCartAmount={getTotalCartAmount}
-        setCartItems={setCartItems}
-        url={url}
-        token={token}
-      />
-    }
-  />
+          <Route
+            path="/order"
+            element={
+              <PlaceOrder
+                cartItems={cartItems}
+                products={products}
+                getTotalCartAmount={getTotalCartAmount}
+                setCartItems={setCartItems}
+                url={url}
+                token={token}
+              />
+            }
+          />
 
-  {/* ROUTE 2 : Pour le retour Stripe après paiement (/orders) */}
-  <Route
-    path="/orders"
-    element={
-      <PlaceOrder
-        cartItems={cartItems}
-        products={products}
-        getTotalCartAmount={getTotalCartAmount}
-        setCartItems={setCartItems}
-        url={url}
-        token={token}
-      />
-    }
-  />
+          <Route
+            path="/orders"
+            element={
+              <PlaceOrder
+                cartItems={cartItems}
+                products={products}
+                getTotalCartAmount={getTotalCartAmount}
+                setCartItems={setCartItems}
+                url={url}
+                token={token}
+              />
+            }
+          />
 
-  <Route 
-    path="/login" 
-    element={<Login url={url} setUser={setUser} />} 
-  />
-  <Route 
-    path="/signup" 
-    element={<Signup url={url} setUser={setUser} />} 
-  />
-  <Route 
-    path="/payment" 
-    element={
-      <Payment 
-        url={url} 
-        getTotalCartAmount={getTotalCartAmount} 
-        cartItems={cartItems}
-        products={products}
-        setCartItems={setCartItems}
-        token={token}
-      />
-    } 
-  />
-</Routes>
+          <Route 
+            path="/login" 
+            element={<Login url={url} setUser={setUser} />} 
+          />
+          <Route 
+            path="/signup" 
+            element={<Signup url={url} setUser={setUser} />} 
+          />
+          <Route 
+            path="/payment" 
+            element={
+              <Payment 
+                url={url} 
+                getTotalCartAmount={getTotalCartAmount} 
+                cartItems={cartItems}
+                products={products}
+                setCartItems={setCartItems}
+                token={token}
+              />
+            } 
+          />
+        </Routes>
       </Router>
     </div>
   );
