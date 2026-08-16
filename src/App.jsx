@@ -54,10 +54,12 @@ function App() {
     fetchProducts();
   }, [url]);
 
+  const safeProducts = Array.isArray(products) ? products : [];
+
   // Filtrage insensible à la casse et tolérant aux pluriels
-  const burgersList = products.filter((p) => p.category?.toLowerCase().includes("burger"));
-  const drinksList = products.filter((p) => p.category?.toLowerCase().includes("drink"));
-  const sidesList = products.filter((p) => p.category?.toLowerCase().includes("side") || p.category?.toLowerCase().includes("accompagnement"));
+  const burgersList = safeProducts.filter((p) => p.category?.toLowerCase().includes("burger"));
+  const drinksList = safeProducts.filter((p) => p.category?.toLowerCase().includes("drink"));
+  const sidesList = safeProducts.filter((p) => p.category?.toLowerCase().includes("side") || p.category?.toLowerCase().includes("accompagnement"));
 
   const addToCart = (itemId) => {
     setCartItems((prev) => ({
