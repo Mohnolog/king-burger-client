@@ -11,7 +11,8 @@ const DrinkDisplay = ({
     <div className="food-display" id="drink-display">
       <h2>Top drinks</h2>
       <div className="food-display-list">
-        {drinksList.map((item) => {
+        {/* Une seule accolade ici */}
+        {(Array.isArray(drinksList) ? drinksList : []).map((item) => {
           return (
             <DrinkItem
               key={item._id}       /* Clef unique MongoDB */
@@ -31,3 +32,4 @@ const DrinkDisplay = ({
 };
 
 export default DrinkDisplay;
+

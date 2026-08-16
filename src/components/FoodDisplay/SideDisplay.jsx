@@ -11,11 +11,12 @@ const SideDisplay = ({
     <div className="food-display" id="side-display">
       <h2>Accompagnements</h2>
       <div className="food-display-list">
-        {sidesList.map((item) => {
+        {/* ✅ Sécurisation de sidesList */}
+        {(Array.isArray(sidesList) ? sidesList : []).map((item) => {
           return (
             <SideItem
-              key={item._id}       /* Clef unique MongoDB */
-              id={item._id}        /* ID transmis au composant enfant */
+              key={item._id}
+              id={item._id}
               name={item.name}
               price={item.price}
               image={item.image}
