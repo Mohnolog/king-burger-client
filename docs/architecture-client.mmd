@@ -1,0 +1,90 @@
+flowchart TB
+    SRC["src/"]
+
+    SRC --> MAIN["main.jsx\nPoint d'entrée"]
+    SRC --> APP["App.jsx\nRacine de l'app"]
+    SRC --> CSS1["index.css\nStyles globaux"]
+    SRC --> CSS2["App.css\nStyles applicatifs"]
+
+    SRC --> ASSETS["assets/"]
+    SRC --> COMPONENTS["components/"]
+    SRC --> PAGES["pages/"]
+
+    ASSETS --> LOGO["logo.png"]
+    ASSETS --> FRONT["frontend_assets/"]
+    FRONT --> IMGJS["assets.js"]
+    FRONT --> IMGFILES["Images produits\net icônes"]
+
+    COMPONENTS --> NAVBAR["Navbar/"]
+    COMPONENTS --> HEADER["Header/"]
+    COMPONENTS --> CART["Cart/"]
+    COMPONENTS --> DISPLAY["FoodDisplay/"]
+    COMPONENTS --> ITEM["FoodItem/"]
+    COMPONENTS --> CHECKOUT["CheckoutForm/"]
+
+    NAVBAR --> NAVBAR_JSX["Navbar.jsx"]
+    NAVBAR --> NAVBAR_CSS["Navbar.css"]
+
+    HEADER --> HEADER_JSX["Header.jsx"]
+    HEADER --> HEADER_CSS["Header.css"]
+
+    CART --> CART_JSX["Cart.jsx"]
+    CART --> CART_CSS["Cart.css"]
+
+    DISPLAY --> DISPLAY_JSX["FoodDisplay.jsx"]
+    DISPLAY --> DISPLAY_DRINK["DrinkDisplay.jsx"]
+    DISPLAY --> DISPLAY_SIDE["SideDisplay.jsx"]
+    DISPLAY --> DISPLAY_CSS["FoodDisplay.css"]
+
+    ITEM --> ITEM_JSX["FoodItem.jsx"]
+    ITEM --> ITEM_DRINK["DrinkItem.jsx"]
+    ITEM --> ITEM_SIDE["SideItem.jsx"]
+    ITEM --> ITEM_CSS["FoodItem.css"]
+
+    CHECKOUT --> CHECKOUT_JSX["CheckoutForm.jsx"]
+    CHECKOUT --> CHECKOUT_CSS["CheckoutForm.css"]
+
+    PAGES --> HOME["Home/"]
+    PAGES --> LOGIN["login/"]
+    PAGES --> SIGNUP["signup/"]
+    PAGES --> PAYMENT["payment/"]
+    PAGES --> ORDER["PlaceOrder/"]
+
+    HOME --> HOME_JSX["Home.jsx"]
+    HOME --> HOME_CSS["Home.css"]
+
+    LOGIN --> LOGIN_JSX["Login.jsx"]
+    LOGIN --> LOGIN_CSS["Login.css"]
+
+    SIGNUP --> SIGNUP_JSX["Signup.jsx"]
+    SIGNUP --> SIGNUP_CSS["Signup.css"]
+
+    PAYMENT --> PAYMENT_JSX["Payment.jsx"]
+    PAYMENT --> PAYMENT_CSS["Payment.css"]
+
+    ORDER --> ORDER_JSX["PlaceOrder.jsx"]
+    ORDER --> ORDER_CSS["PlaceOrder.css"]
+
+    APP --> HOME
+    APP --> LOGIN
+    APP --> SIGNUP
+    APP --> ORDER
+    APP --> PAYMENT
+    APP --> CHECKOUT
+
+    classDef entry fill:#ff6b6b,stroke:#333,color:#fff,stroke-width:2px
+    classDef comp fill:#45b7d1,stroke:#333,color:#fff,stroke-width:2px
+    classDef page fill:#96ceb4,stroke:#333,color:#fff,stroke-width:2px
+    classDef asset fill:#ffeaa7,stroke:#333,color:#333,stroke-width:2px
+    classDef config fill:#dfe6e9,stroke:#333,color:#333,stroke-width:2px
+    classDef payment fill:#8e44ad,stroke:#333,color:#fff,stroke-width:2px
+
+    class MAIN,APP entry
+    class COMPONENTS,NAVBAR,HEADER,CART,DISPLAY,ITEM,CHECKOUT comp
+    class PAGES,HOME,LOGIN,SIGNUP,ORDER page
+    class ASSETS,FRONT,LOGO,IMGFILES,IMGJS asset
+    class CSS1,CSS2,IMGJS config
+    class PAYMENT,PAYMENT_JSX,PAYMENT_CSS payment
+
+    note1["Note: node_modules et .yarn sont ignorés."]
+    SRC --- note1

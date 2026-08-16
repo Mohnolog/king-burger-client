@@ -1,0 +1,55 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.navbar-right .navbar-auth-btns {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-login, .btn-signup, .btn-logout {
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-weight: bold;
+}
+
+.btn-login {
+  background-color: transparent;
+  border: 1px solid #d62300;
+  color: #d62300;
+}
+
+.btn-signup, .btn-logout {
+  background-color: #d62300;
+  color: white;
+}
+
+/* --- ADAPTATION MOBILE (Écrans < 768px) --- */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 12px;
+  }
+
+  /* Réduit le logo pour qu'il ne prenne plus toute la largeur */
+  .navbar img, 
+  .navbar .logo {
+    max-width: 75px;
+    height: auto;
+  }
+
+  /* Rapproche les boutons pour qu'ils rentrent sur une seule ligne */
+  .navbar-right .navbar-auth-btns {
+    gap: 6px;
+  }
+
+  /* Ajuste la taille du texte et du rembourrage des boutons sur petit écran */
+  .btn-login, .btn-signup, .btn-logout {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+}

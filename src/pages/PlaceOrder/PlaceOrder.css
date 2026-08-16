@@ -1,0 +1,101 @@
+/* Container de la page PlaceOrder */
+.cart {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.cart h1, .cart h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+/* Grille du tableau des articles */
+.cart-items-title {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr;
+  align-items: center;
+  color: #7f8c8d;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.cart-items-item {
+  margin: 12px 0;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.cart-items-item img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+hr {
+  height: 1px;
+  background-color: #edf2f7;
+  border: none;
+  margin: 12px 0;
+}
+
+/* Section récapitulatif du total */
+.cart-bottom {
+  margin-top: 35px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cart-total {
+  width: 100%;
+  max-width: 380px;
+  background-color: #f8fafc;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.cart-total-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.25rem;
+  margin: 15px 0;
+  color: #1a202c;
+}
+
+/* Bouton rouge style Burger King */
+.validate-btn, .form-validation {
+  width: 100%;
+  padding: 16px 20px;
+  background-color: #e74c3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+}
+
+.validate-btn:hover, .form-validation:hover {
+  background-color: #c0392b;
+  transform: translateY(-1px);
+}
+
+.validate-btn:disabled, .form-validation:disabled {
+  background-color: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Écran de succès */
+.confirmation-screen {
+  border: 2px solid #2ecc71;
+}

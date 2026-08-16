@@ -1,0 +1,67 @@
+.home {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Par défaut (panier vide) : Les produits prennent TOUTE la largeur */
+.home-content {
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+}
+
+.products-container {
+  width: 100%;
+}
+
+/* Quand le panier contient des articles sur PC : Affichage côte à côte */
+.home-content.has-cart {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.home-content.has-cart .products-container {
+  flex: 1; /* Réduit la largeur des produits pour laisser de la place au panier */
+}
+
+/* Style du conteneur du panier sur PC */
+.cart-container {
+  width: 380px;
+  position: sticky;
+  top: 20px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- ADAPTATION TABLETTE ET MOBILE (< 900px) --- */
+@media (max-width: 900px) {
+  .home {
+    padding: 10px;
+  }
+
+  /* Passages des blocs l'un en dessous de l'autre */
+  .home-content.has-cart {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Le panier prend toute la largeur disponible */
+  .cart-container {
+    width: 100%;
+    position: static; /* Retire le positionnement sticky sur mobile */
+    margin-top: 20px;
+  }
+}

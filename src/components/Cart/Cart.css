@@ -1,0 +1,71 @@
+/* Rend le panier latéral et l'empêche d'occuper tout l'écran */
+.cart {
+  width: 100%;
+  max-width: 420px; /* Force une largeur fixe de colonne */
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+
+  /* 🟢 NOUVEAU : Fixe la hauteur max du panier et active Flexbox */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 60px); /* Ajuste la hauteur pour ne jamais dépasser l'écran */
+}
+
+/* Fixe le panier à droite pendant le scroll si nécessaire */
+.cart.sticky {
+  position: sticky;
+  top: 20px;
+}
+
+/* 🟢 NOUVEAU : Rend la liste des articles défilable */
+.cart-items {
+  flex: 1; /* S'étire pour occuper tout l'espace disponible */
+  overflow-y: auto; /* Active la barre de défilement verticale si la liste est longue */
+  padding-right: 5px; /* Évite que la barre de défilement ne colle au texte */
+}
+
+/* Personnalisation de la barre de scroll (discrète) */
+.cart-items::-webkit-scrollbar {
+  width: 5px;
+}
+.cart-items::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Réduit la taille des images dans la colonne latérale */
+.cart-items-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Grille plus compacte pour s'adapter aux 420px */
+.cart-items-title {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr 1fr 1fr 0.5fr;
+  font-size: 0.8rem;
+  gap: 5px;
+}
+
+/* 🟢 NOUVEAU : Bloque le total et le bouton de validation en bas du panier */
+.cart-bottom {
+  margin-top: auto; /* Pousse ce bloc tout en bas */
+  padding-top: 15px;
+  background-color: #ffffff;
+  border-top: 2px solid #f1f5f9;
+}
+/* Style de la croix de suppression */
+.cross {
+  cursor: pointer;
+  user-select: none; /* Évite de sélectionner le texte 'x' au double-clic */
+}
+
+/* Optionnel : petit effet visuel au survol */
+.cross:hover {
+  color: #e74c3c; /* Change la couleur en rouge au survol */
+  font-weight: bold;
+}
