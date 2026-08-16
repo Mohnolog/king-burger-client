@@ -13,8 +13,7 @@ import axios from "axios";
 import Payment from "./pages/Payment/Payment";
 
 function App() {
-  // const url = import.meta.env.VITE_REACT_APP_BASE_URL || "http://localhost:3000";
-const url = "https://ton-backend.onrender.com"; // 👈 Mets l'URL exacte de ton serveur Render ici
+  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "https://burgerking-back-end.onrender.com";
 
   // --- Authentification Client ---
   const [token, setToken] = useState(Cookies.get("token") || null);
