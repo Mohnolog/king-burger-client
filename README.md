@@ -125,4 +125,29 @@ client
 └─ yarn.lock                          
             
 
+
+## 🗺️ Schéma d'architecture
+
 ![Architecture du client](./docs/schema-architecture-client.png)
+
+
+
+Projet complet d'application de commande de burgers (Stack MERN).
+
+## 🚀 Démarrage en local
+
+### 1. front-end
+
+```bash
+cd admin
+yarn
+yarn dev
+```
+
+
+## 🌐 Liens de Production
+- **Client :** https://king-burger-client.netlify.app
+
+- **Admin :** https://king-burger-admin.netlify.app
+
+- **Back-end API :** https://burgerking-back-end.onrender.com
