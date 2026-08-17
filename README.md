@@ -139,7 +139,7 @@ Projet complet d'application de commande de burgers (Stack MERN).
 ### 1. front-end
 
 ```bash
-cd admin
+cd client
 yarn
 yarn dev
 ```
