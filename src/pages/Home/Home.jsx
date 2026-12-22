@@ -3,15 +3,12 @@ import { Link } from "react-router-dom";
 import "./Home.css";
 
 import FoodDisplay from "../../components/FoodDisplay/FoodDisplay";
-import DrinkDisplay from "../../components/FoodDisplay/DrinkDisplay";
-import SideDisplay from "../../components/FoodDisplay/SideDisplay";
 import Cart from "../../components/Cart/Cart";
 
 const Home = ({
   cartItems,
-  burgersList,
-  drinksList,
-  sidesList,
+  sections,
+  products,
   removeFromCart,
   getTotalCartAmount,
   addToCart,
@@ -31,26 +28,16 @@ const Home = ({
         
         {/* Catalogue de produits */}
         <div className="products-container">
-          <FoodDisplay
-            burgersList={burgersList}
-            removeFromCart={removeFromCart}
-            addToCart={addToCart}
-            cartItems={cartItems}
-          />
-
-          <DrinkDisplay
-            drinksList={drinksList}
-            removeFromCart={removeFromCart}
-            addToCart={addToCart}
-            cartItems={cartItems}
-          />
-
-          <SideDisplay
-            sidesList={sidesList}
-            removeFromCart={removeFromCart}
-            addToCart={addToCart}
-            cartItems={cartItems}
-          />
+          {sections.map((section) => (
+            <FoodDisplay
+              key={section.slug}
+              title={section.name}
+              products={section.products}
+              removeFromCart={removeFromCart}
+              addToCart={addToCart}
+              cartItems={cartItems}
+            />
+          ))}
         </div>
 
         {/* Panier latéral : message d'accueil tant qu'il est vide */}
@@ -58,9 +45,7 @@ const Home = ({
           <div className="cart-container">
             <Cart
               cartItems={cartItems}
-              burgersList={burgersList}
-              drinksList={drinksList}
-              sidesList={sidesList}
+              products={products}
               removeFromCart={removeFromCart}
               getTotalCartAmount={getTotalCartAmount}
               setCartItems={setCartItems}

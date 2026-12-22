@@ -4,16 +4,11 @@ import "./Cart.css";
 
 const Cart = ({
   cartItems,
-  burgersList = [],
-  drinksList = [],
-  sidesList = [],
+  products = [],
   removeFromCart,
   getTotalCartAmount,
 }) => {
-  // 1. On regroupe toutes les listes pour éviter de dupliquer le code HTML
-  const allProducts = [...burgersList, ...drinksList, ...sidesList];
-  
-  // 2. On calcule le montant total
+  // On calcule le montant total
   const totalAmount = getTotalCartAmount ? getTotalCartAmount() : 0;
 
   // Optionnel : Si le panier est vide, tu peux cacher tout le composant
@@ -36,7 +31,7 @@ const Cart = ({
         <hr />
 
         {/* Un seul .map() pour tous les produits */}
-        {allProducts.map((item) => {
+        {products.map((item) => {
           // Utilisation de _id ou id selon ce qu'envoie ton backend
           const itemId = item._id || item.id;
           const quantity = cartItems[itemId];
@@ -83,9 +78,7 @@ const Cart = ({
 
 Cart.propTypes = {
   cartItems: PropTypes.object.isRequired,
-  burgersList: PropTypes.array,
-  drinksList: PropTypes.array,
-  sidesList: PropTypes.array,
+  products: PropTypes.array,
   removeFromCart: PropTypes.func.isRequired,
   getTotalCartAmount: PropTypes.func.isRequired,
 };

@@ -12,6 +12,13 @@ import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import Payment from "./pages/Payment/Payment";
 
+// Utilisées si l'API des catégories ne répond pas
+const defaultCategories = [
+  { slug: "burgers", name: "Burgers" },
+  { slug: "drinks", name: "Boissons" },
+  { slug: "sides", name: "Accompagnements" },
+];
+
 function App() {
   const url = import.meta.env.VITE_REACT_APP_BASE_URL || "https://burgerking-back-end.onrender.com";
 
@@ -35,6 +42,7 @@ function App() {
 
   // --- Gestion du Panier & Produits ---
   const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState(defaultCategories);
   const [isLoading, setIsLoading] = useState(true);
   const [cartItems, setCartItems] = useState({});
   const [serverIsWaking, setServerIsWaking] = useState(false);
@@ -42,6 +50,15 @@ function App() {
   useEffect(() => {
     // Render gratuit s'endort : on prévient si la réponse tarde
     const timer = setTimeout(() => setServerIsWaking(true), 3000);
+
+    const fetchCategories = async () => {
+      try {
+        const res = await axios.get(`${url}/api/categories`);
+        setCategories(res.data.data);
+      } catch (error) {
+        console.error("Erreur de chargement des catégories :", error);
+      }
+    };
 
     const fetchProducts = async () => {
       try {
@@ -58,33 +75,34 @@ function App() {
         setProducts(Array.isArray(dataArray) ? dataArray : []);
       } catch (error) {
         console.error("Erreur de chargement des produits :", error);
-      } finally {
-        clearTimeout(timer);
-        setIsLoading(false);
       }
     };
 
-    fetchProducts();
+    // On attend les deux réponses pour afficher la carte en une seule fois
+    Promise.all([fetchProducts(), fetchCategories()]).finally(() => {
+      clearTimeout(timer);
+      setIsLoading(false);
+    });
     return () => clearTimeout(timer);
   }, [url]);
 
   const safeProducts = Array.isArray(products) ? products : [];
 
-  // Filtrage flexible tolérant aux variations de clés (category/type) et de langues
-  const burgersList = safeProducts.filter((p) => {
-    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
-    return cat.includes("burger") || cat.includes("plat") || cat.includes("dish");
-  });
+  // Une section par catégorie : celles sans produit ne sont pas affichées
+  const sections = categories
+    .map((category) => ({
+      ...category,
+      products: safeProducts.filter((p) => p.category === category.slug),
+    }))
+    .filter((section) => section.products.length > 0);
 
-  const drinksList = safeProducts.filter((p) => {
-    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
-    return cat.includes("drink") || cat.includes("boisson");
-  });
-
-  const sidesList = safeProducts.filter((p) => {
-    const cat = (p.category || p.category_name || p.type || "").toLowerCase();
-    return cat.includes("side") || cat.includes("accompagnement") || cat.includes("frite");
-  });
+  // Un produit sans catégorie connue reste commandable
+  const otherProducts = safeProducts.filter(
+    (p) => !categories.some((category) => category.slug === p.category)
+  );
+  if (otherProducts.length > 0) {
+    sections.push({ slug: "__other", name: "Autres produits", products: otherProducts });
+  }
 
   const addToCart = (itemId) => {
     setCartItems((prev) => ({
@@ -142,9 +160,8 @@ function App() {
             element={
               <Home
                 url={url}
-                burgersList={burgersList}
-                drinksList={drinksList}
-                sidesList={sidesList}
+                sections={sections}
+                products={safeProducts}
                 cartItems={cartItems}
                 addToCart={addToCart}
                 removeFromCart={removeFromCart}

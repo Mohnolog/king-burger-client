@@ -78,16 +78,15 @@ client
 │  │  ├─ Cart                         
 │  │  │  ├─ Cart.css                  
 │  │  │  └─ Cart.jsx                  
+│  │  ├─ DemoBanner                   
+│  │  │  ├─ DemoBanner.css            
+│  │  │  └─ DemoBanner.jsx            
 │  │  ├─ FoodDisplay                  
-│  │  │  ├─ DrinkDisplay.jsx          
 │  │  │  ├─ FoodDisplay.css           
-│  │  │  ├─ FoodDisplay.jsx           
-│  │  │  └─ SideDisplay.jsx           
+│  │  │  └─ FoodDisplay.jsx           
 │  │  ├─ FoodItem                     
-│  │  │  ├─ DrinkItem.jsx             
 │  │  │  ├─ FoodItem.css              
-│  │  │  ├─ FoodItem.jsx              
-│  │  │  └─ SideItem.jsx              
+│  │  │  └─ FoodItem.jsx              
 │  │  ├─ Header                       
 │  │  │  ├─ Header.css                
 │  │  │  └─ Header.jsx                
