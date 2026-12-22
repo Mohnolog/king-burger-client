@@ -6,36 +6,47 @@
   box-sizing: border-box;
 }
 
-/* Par défaut (panier vide) : Les produits prennent TOUTE la largeur */
+/* Produits et panier côte à côte, que le panier soit vide ou non */
 .home-content {
   width: 100%;
-  transition: all 0.3s ease-in-out;
-}
-
-.products-container {
-  width: 100%;
-}
-
-/* Quand le panier contient des articles sur PC : Affichage côte à côte */
-.home-content.has-cart {
   display: flex;
   gap: 30px;
   align-items: flex-start;
 }
 
-.home-content.has-cart .products-container {
-  flex: 1; /* Réduit la largeur des produits pour laisser de la place au panier */
+.products-container {
+  flex: 1;
+  min-width: 0;
 }
 
 /* Style du conteneur du panier sur PC */
 .cart-container {
-  width: 380px;
+  width: 340px;
+  flex-shrink: 0;
   position: sticky;
   top: 20px;
-  animation: fadeIn 0.3s ease-in-out;
+  animation: cartFadeIn 0.3s ease-in-out;
 }
 
-@keyframes fadeIn {
+/* Panier vide */
+.cart-container-empty {
+  margin-top: 30px;
+  padding: 40px 20px;
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.cart-empty-title {
+  margin-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+@keyframes cartFadeIn {
   from {
     opacity: 0;
     transform: translateX(20px);
@@ -53,12 +64,21 @@
   }
 
   /* Passages des blocs l'un en dessous de l'autre */
-  .home-content.has-cart {
+  .home-content {
     flex-direction: column;
     gap: 20px;
   }
 
   /* Le panier prend toute la largeur disponible */
+  .products-container {
+    width: 100%;
+  }
+
+  /* Inutile de montrer un panier vide sous les produits */
+  .cart-container-empty {
+    display: none;
+  }
+
   .cart-container {
     width: 100%;
     position: static; /* Retire le positionnement sticky sur mobile */

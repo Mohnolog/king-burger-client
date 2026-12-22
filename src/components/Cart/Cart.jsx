@@ -47,9 +47,9 @@ const Cart = ({
                 <div className="cart-items-title cart-items-item">
                   <img src={item.image} alt={item.name} />
                   <p>{item.name}</p>
-                  <p>${item.price}</p>
+                  <p>{item.price.toFixed(2)} €</p>
                   <p>{quantity}</p>
-                  <p>${(item.price * quantity).toFixed(2)}</p>
+                  <p>{(item.price * quantity).toFixed(2)} €</p>
                   <p className="cross" onClick={() => removeFromCart(itemId)}>
                     x
                   </p>
@@ -64,10 +64,10 @@ const Cart = ({
 
       <div className="cart-bottom">
         <div className="cart-total">
-          <h2>Cart Totals</h2>
+          <h2>Votre commande</h2>
           <div className="cart-total-details">
             <b>Total</b>
-            <b>${totalAmount.toFixed(2)}</b>
+            <b>{totalAmount.toFixed(2)} €</b>
           </div>
 
           <Link to="/order">

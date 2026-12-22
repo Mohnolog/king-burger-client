@@ -12,3 +12,11 @@
   gap: 30px;
   row-gap: 50px;
 }
+
+/* PC : toujours 3 cartes par ligne, à côté du panier */
+@media (min-width: 1100px) {
+  .food-display-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}

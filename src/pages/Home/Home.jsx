@@ -24,8 +24,8 @@ const Home = ({
     <div className="home">
       <Header />
 
-      {/* 2. On ajoute une classe dynamique 'has-cart' si le panier contient des articles */}
-      <div className={`home-content ${isCartHasItems ? "has-cart" : ""}`}>
+      {/* 2. La colonne du panier est toujours réservée : la grille ne bouge pas au premier ajout */}
+      <div className="home-content">
         
         {/* Catalogue de produits */}
         <div className="products-container">
@@ -51,8 +51,8 @@ const Home = ({
           />
         </div>
 
-        {/* Panier latéral : ne s'affiche que s'il y a des articles */}
-        {isCartHasItems && (
+        {/* Panier latéral : message d'accueil tant qu'il est vide */}
+        {isCartHasItems ? (
           <div className="cart-container">
             <Cart
               cartItems={cartItems}
@@ -63,6 +63,11 @@ const Home = ({
               getTotalCartAmount={getTotalCartAmount}
               setCartItems={setCartItems}
             />
+          </div>
+        ) : (
+          <div className="cart-container cart-container-empty">
+            <p className="cart-empty-title">Votre commande</p>
+            <p>Appuyez sur + pour ajouter un produit</p>
           </div>
         )}
       </div>

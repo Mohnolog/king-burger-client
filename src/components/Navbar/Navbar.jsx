@@ -44,11 +44,16 @@ const Navbar = ({ setCartItems, cartItems = {}, token, setUser }) => {
             Commander sans se connecter
           </p>
         ) : (
-          totalItemsCount > 0 && (
-            <p onClick={handleResetCart} style={{ cursor: "pointer" }}>
-              Annuler la commande
-            </p>
-          )
+          /* Toujours présent mais masqué si le panier est vide : la page ne descend pas au premier ajout */
+          <p
+            onClick={handleResetCart}
+            style={{
+              cursor: "pointer",
+              visibility: totalItemsCount > 0 ? "visible" : "hidden",
+            }}
+          >
+            Annuler la commande
+          </p>
         )}
       </div>
 

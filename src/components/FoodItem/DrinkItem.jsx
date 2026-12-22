@@ -46,7 +46,7 @@ const DrinkItem = ({
           <p>{name}</p>
           <img src={assets.rating_starts} alt="rating_starts" />
         </div>
-        <p className="food-item-price">${price}</p>
+        <p className="food-item-price">{price.toFixed(2)} €</p>
       </div>
     </div>
   );

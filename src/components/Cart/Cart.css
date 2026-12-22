@@ -69,3 +69,51 @@
   color: #e74c3c; /* Change la couleur en rouge au survol */
   font-weight: bold;
 }
+
+/* --- Panier latéral de l'accueil ---
+   Le préfixe .cart-container évite que PlaceOrder.css (page /order) écrase ces règles */
+.cart-container .cart {
+  max-width: none;
+  margin: 30px 0 0;
+  padding: 20px;
+}
+
+/* Les en-têtes du tableau ne tiennent pas dans cette largeur */
+.cart-container .cart-items-title:not(.cart-items-item) {
+  display: none;
+}
+.cart-container .cart-items > br,
+.cart-container .cart-items > hr {
+  display: none;
+}
+
+/* Image | nom | quantité | total | croix */
+.cart-container .cart-items-item {
+  grid-template-columns: 40px minmax(0, 1fr) auto 60px 20px;
+  gap: 10px;
+  text-transform: none;
+}
+.cart-container .cart-items-item img {
+  width: 40px;
+  height: 40px;
+}
+.cart-container .cart-items-item p:nth-of-type(2) {
+  display: none; /* Prix unitaire, déjà visible sur la carte produit */
+}
+.cart-container .cart-items-item p:nth-of-type(3)::before {
+  content: "× ";
+}
+.cart-container .cart-items-item p:nth-of-type(4) {
+  text-align: right;
+}
+.cart-container .cart-items-item .cross {
+  text-align: center;
+}
+
+.cart-container .cart-bottom {
+  margin-top: 15px;
+}
+.cart-container .cart-total {
+  max-width: none;
+  padding: 16px;
+}
