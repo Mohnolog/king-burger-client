@@ -3,7 +3,7 @@ import "./DemoBanner.css";
 const DemoBanner = () => {
   return (
     <aside className="demo-banner" aria-label="Avertissement">
-      Projet de formation – non affilié à Burger King – paiement en mode test
+      Projet de formation – enseigne et produits fictifs – paiement en mode test
     </aside>
   );
 };
