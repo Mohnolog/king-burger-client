@@ -1,152 +1,97 @@
-# King Burger - Front Client
+# KingBurger – Borne client
 
-Borne client de commandes
+Interface de commande de KingBurger : le client compose son panier, paie par carte et reçoit un numéro de ticket. Projet réalisé avec la stack MERN (MongoDB, Express, React, Node.js).
 
-## 📁 Arborescence du projet
-     
-client                                
-├─ docs                               
-│  └─ schema-architecture-client.png  
-├─ public                             
-│  ├─ header_img.png                  
-│  └─ _redirects                      
-├─ src                                
-│  ├─ assets                          
-│  │  ├─ frontend_assets              
-│  │  │  ├─ add_icon_green.png        
-│  │  │  ├─ add_icon_white.png        
-│  │  │  ├─ app_store.png             
-│  │  │  ├─ assets.js                 
-│  │  │  ├─ bag_icon.png              
-│  │  │  ├─ basket_icon.png           
-│  │  │  ├─ cross_icon.png            
-│  │  │  ├─ facebook_icon.png         
-│  │  │  ├─ food_1.png                
-│  │  │  ├─ food_10.png               
-│  │  │  ├─ food_11.png               
-│  │  │  ├─ food_12.png               
-│  │  │  ├─ food_13.png               
-│  │  │  ├─ food_14.png               
-│  │  │  ├─ food_15.png               
-│  │  │  ├─ food_16.png               
-│  │  │  ├─ food_17.png               
-│  │  │  ├─ food_18.png               
-│  │  │  ├─ food_19.png               
-│  │  │  ├─ food_2.png                
-│  │  │  ├─ food_20.png               
-│  │  │  ├─ food_21.png               
-│  │  │  ├─ food_22.png               
-│  │  │  ├─ food_23.png               
-│  │  │  ├─ food_24.png               
-│  │  │  ├─ food_25.png               
-│  │  │  ├─ food_26.png               
-│  │  │  ├─ food_27.png               
-│  │  │  ├─ food_28.png               
-│  │  │  ├─ food_29.png               
-│  │  │  ├─ food_3.png                
-│  │  │  ├─ food_30.png               
-│  │  │  ├─ food_31.png               
-│  │  │  ├─ food_32.png               
-│  │  │  ├─ food_4.png                
-│  │  │  ├─ food_5.png                
-│  │  │  ├─ food_6.png                
-│  │  │  ├─ food_7.png                
-│  │  │  ├─ food_8.png                
-│  │  │  ├─ food_9.png                
-│  │  │  ├─ header_img.png            
-│  │  │  ├─ linkedin_icon.png         
-│  │  │  ├─ logo.png                  
-│  │  │  ├─ logout_icon.png           
-│  │  │  ├─ menu_1.png                
-│  │  │  ├─ menu_2.png                
-│  │  │  ├─ menu_3.png                
-│  │  │  ├─ menu_4.png                
-│  │  │  ├─ menu_5.png                
-│  │  │  ├─ menu_6.png                
-│  │  │  ├─ menu_7.png                
-│  │  │  ├─ menu_8.png                
-│  │  │  ├─ parcel_icon.png           
-│  │  │  ├─ play_store.png            
-│  │  │  ├─ profile_icon.png          
-│  │  │  ├─ rating_starts.png         
-│  │  │  ├─ remove_icon_red.png       
-│  │  │  ├─ search_icon.png           
-│  │  │  ├─ selector_icon.png         
-│  │  │  └─ twitter_icon.png          
-│  │  └─ logo.svg                     
-│  ├─ components                      
-│  │  ├─ Cart                         
-│  │  │  ├─ Cart.css                  
-│  │  │  └─ Cart.jsx                  
-│  │  ├─ DemoBanner                   
-│  │  │  ├─ DemoBanner.css            
-│  │  │  └─ DemoBanner.jsx            
-│  │  ├─ FoodDisplay                  
-│  │  │  ├─ FoodDisplay.css           
-│  │  │  └─ FoodDisplay.jsx           
-│  │  ├─ FoodItem                     
-│  │  │  ├─ FoodItem.css              
-│  │  │  └─ FoodItem.jsx              
-│  │  ├─ Header                       
-│  │  │  ├─ Header.css                
-│  │  │  └─ Header.jsx                
-│  │  ├─ Navbar                       
-│  │  │  ├─ Navbar.css                
-│  │  │  └─ Navbar.jsx                
-│  │  └─ payment                      
-│  │     ├─ checkoutForm.css          
-│  │     ├─ checkoutForm.jsx          
-│  │     ├─ Payment.css               
-│  │     └─ Payment.jsx               
-│  ├─ pages                           
-│  │  ├─ Home                         
-│  │  │  ├─ Home.css                  
-│  │  │  └─ Home.jsx                  
-│  │  ├─ login                        
-│  │  │  ├─ Login.css                 
-│  │  │  └─ Login.jsx                 
-│  │  ├─ PlaceOrder                   
-│  │  │  ├─ PlaceOrder.css            
-│  │  │  └─ PlaceOrder.jsx            
-│  │  └─ signup                       
-│  │     ├─ Signup.css                
-│  │     └─ Signup.jsx                
-│  ├─ App.css                         
-│  ├─ App.jsx                         
-│  ├─ index.css                       
-│  └─ main.jsx                        
-├─ eslint.config.js                   
-├─ index.html                         
-├─ package-lock.json                  
-├─ package.json                       
-├─ README.md                          
-├─ vite.config.js                     
-└─ yarn.lock                          
-            
+> Projet de formation. L'enseigne et les produits sont fictifs, et le paiement fonctionne en mode test.
 
+## 🌐 Le projet en ligne
 
-## 🗺️ Schéma d'architecture
+| Application | Lien | Code |
+|---|---|---|
+| Borne client | https://king-burger-client.netlify.app | ce dépôt |
+| Administration | https://king-burger-admin.netlify.app | [king-burger-admin](https://github.com/Mohnolog/king-burger-admin) |
+| API | https://king-burger-back-end.onrender.com/api/products | [king-burger-back-end](https://github.com/Mohnolog/king-burger-back-end) |
 
-![Architecture du client](./docs/schema-architecture-client.png)
+Le premier chargement peut prendre environ une minute : l'API, hébergée gratuitement, se met en veille quand personne ne l'utilise.
 
+### Tester une commande
 
+1. Ajouter des produits au panier avec le bouton **+**.
+2. Valider la sélection, puis accéder au paiement.
+3. Payer avec la carte de test `4242 4242 4242 4242`, date `12/34`, CVC `123`. Aucun argent n'est débité.
+4. Le numéro de ticket s'affiche, et la commande apparaît dans l'administration.
 
-Projet complet d'application de commande de burgers (Stack MERN).
+## ✨ Fonctionnalités
+
+- Menu classé par catégories, chargé depuis l'API
+- Panier avec quantités et total mis à jour en direct
+- Récapitulatif, paiement par carte avec Stripe et numéro de ticket
+- Inscription et connexion (facultatives pour commander)
+- Message d'attente pendant le réveil du serveur
+
+## 🛠️ Technologies
+
+React 18, Vite, React Router, Axios, Stripe Elements, React Toastify.
 
 ## 🚀 Démarrage en local
 
-### 1. front-end
+Prérequis : Node.js 20, Yarn et le [back-end](https://github.com/Mohnolog/king-burger-back-end) lancé sur le port 3000 avec `npx nodemon index.js`.
 
 ```bash
-cd client
+git clone https://github.com/Mohnolog/king-burger-client.git
+cd king-burger-client
 yarn
+```
+
+Créer un fichier `.env` à la racine :
+
+```env
+VITE_REACT_APP_BASE_URL=http://localhost:3000
+VITE_STRIPE_PUBLIC_KEY=pk_test_...
+```
+
+| Variable | Rôle |
+|---|---|
+| `VITE_REACT_APP_BASE_URL` | Adresse de l'API, sans `/` à la fin. Sans cette variable, l'API en ligne est utilisée |
+| `VITE_STRIPE_PUBLIC_KEY` | Clé publique Stripe, en mode test, du même compte que celle du back-end |
+
+Lancer l'application :
+
+```bash
 yarn dev
 ```
 
+La borne s'ouvre sur http://localhost:5173.
 
-## 🌐 Liens de Production
-- **Client :** https://king-burger-client.netlify.app
+| Commande | Effet |
+|---|---|
+| `yarn dev` | Lance l'application en développement |
+| `yarn build` | Prépare la version de production dans `dist` |
+| `yarn preview` | Affiche localement la version de production |
+| `yarn lint` | Vérifie le code avec ESLint |
 
-- **Admin :** https://king-burger-admin.netlify.app
+## 🧭 Pages
 
-- **Back-end API :** https://king-burger-back-end.onrender.com
+| Adresse | Page |
+|---|---|
+| `/` | Menu et panier |
+| `/order` | Récapitulatif de la commande |
+| `/payment` | Paiement |
+| `/orders` | Numéro de ticket après le paiement |
+| `/login`, `/signup` | Connexion et inscription |
+
+## 📁 Structure
+
+```text
+client
+├─ docs             Schémas d'architecture
+├─ public           Fichiers statiques et redirections Netlify
+└─ src
+   ├─ assets        Logo et icônes
+   ├─ components    Cart, CheckoutForm, DemoBanner, FoodDisplay, FoodItem, Header, Navbar
+   ├─ pages         Home, Login, Payment, PlaceOrder, Signup
+   ├─ App.jsx       Routes, panier et chargement du menu
+   └─ main.jsx      Point d'entrée
+```
+
+![Architecture du client](./docs/schema-architecture-client.png)
