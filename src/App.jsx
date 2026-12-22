@@ -20,7 +20,7 @@ const defaultCategories = [
 ];
 
 function App() {
-  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "https://burgerking-back-end.onrender.com";
+  const url = import.meta.env.VITE_REACT_APP_BASE_URL || "https://king-burger-back-end.onrender.com";
 
   // --- Authentification Client ---
   const [token, setToken] = useState(Cookies.get("token") || null);
