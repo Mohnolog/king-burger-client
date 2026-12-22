@@ -11,7 +11,7 @@
   /* 🟢 NOUVEAU : Fixe la hauteur max du panier et active Flexbox */
   display: flex;
   flex-direction: column;
-  max-height: calc(100vh - 60px); /* Ajuste la hauteur pour ne jamais dépasser l'écran */
+  max-height: calc(100vh - 80px); /* Ajuste la hauteur pour ne jamais dépasser l'écran */
 }
 
 /* Fixe le panier à droite pendant le scroll si nécessaire */

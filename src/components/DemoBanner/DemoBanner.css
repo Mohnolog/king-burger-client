@@ -1,0 +1,13 @@
+/* Reste visible en haut de l'écran, même en faisant défiler la page */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 16px;
+  background-color: #222222;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}

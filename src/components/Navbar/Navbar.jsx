@@ -35,7 +35,7 @@ const Navbar = ({ setCartItems, cartItems = {}, token, setUser }) => {
     <div className="navbar">
       <div className="navbar-logo-container">
         <Link to="/" onClick={handleResetCart}>
-          <img src={logo} alt="Burger King Logo" className="logo" />
+          <img src={logo} alt="KingBurger (démo)" className="logo" />
         </Link>
 
         {/* Condition côté gauche : Message sous le logo */}
