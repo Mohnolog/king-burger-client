@@ -43,6 +43,7 @@ const Payment = ({
 
   const options = {
     clientSecret,
+    locale: "fr",
     appearance: {
       theme: "stripe",
     },
@@ -51,9 +52,17 @@ const Payment = ({
   return (
     <main className="payment-page">
       <h2>Règlement de la commande</h2>
-      <p>
-        Total à payer : <strong>{totalAmount.toFixed(2)} €</strong>
+      <p className="payment-total">
+        <span>Total à payer</span>
+        <strong>{totalAmount.toFixed(2)} €</strong>
       </p>
+
+      <div className="payment-test-card">
+        <p className="payment-test-title">Paiement de démonstration</p>
+        <p>Aucun argent n'est débité. N'utilisez pas votre vraie carte, mais celle-ci :</p>
+        <p className="payment-test-number">4242 4242 4242 4242</p>
+        <p>Date : 12/34 · CVC : 123</p>
+      </div>
 
       {clientSecret ? (
         <Elements stripe={stripePromise} options={options}>
