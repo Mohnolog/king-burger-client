@@ -1,4 +1,5 @@
 import Header from "../../components/Header/Header";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 import FoodDisplay from "../../components/FoodDisplay/FoodDisplay";
@@ -19,6 +20,7 @@ const Home = ({
   // 1. On vérifie si le panier contient au moins 1 article
   const totalAmount = getTotalCartAmount ? getTotalCartAmount() : 0;
   const isCartHasItems = totalAmount > 0;
+  const itemsCount = Object.values(cartItems).reduce((sum, n) => sum + n, 0);
 
   return (
     <div className="home">
@@ -71,6 +73,14 @@ const Home = ({
           </div>
         )}
       </div>
+
+      {/* Mobile et tablette : accès direct à la commande, sans défiler jusqu'en bas */}
+      {isCartHasItems && (
+        <Link to="/order" className="mobile-cart-bar">
+          <span>Voir ma commande ({itemsCount})</span>
+          <span>{totalAmount.toFixed(2)} €</span>
+        </Link>
+      )}
     </div>
   );
 };

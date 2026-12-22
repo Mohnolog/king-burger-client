@@ -62,3 +62,8 @@
 .food-item-counter-null img {
   width: 30px;
 }
+
+/* Décolle le mot « Ajouter » du bord arrondi */
+.food-item-counter-null p {
+  padding-left: 8px;
+}

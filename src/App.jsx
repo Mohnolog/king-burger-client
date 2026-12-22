@@ -37,8 +37,12 @@ function App() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [cartItems, setCartItems] = useState({});
+  const [serverIsWaking, setServerIsWaking] = useState(false);
 
   useEffect(() => {
+    // Render gratuit s'endort : on prévient si la réponse tarde
+    const timer = setTimeout(() => setServerIsWaking(true), 3000);
+
     const fetchProducts = async () => {
       try {
         let res;
@@ -55,11 +59,13 @@ function App() {
       } catch (error) {
         console.error("Erreur de chargement des produits :", error);
       } finally {
+        clearTimeout(timer);
         setIsLoading(false);
       }
     };
 
     fetchProducts();
+    return () => clearTimeout(timer);
   }, [url]);
 
   const safeProducts = Array.isArray(products) ? products : [];
@@ -113,6 +119,11 @@ function App() {
   return isLoading ? (
     <main style={{ padding: "2rem", textAlign: "center" }}>
       <p>Chargement des produits...</p>
+      {serverIsWaking && (
+        <p role="status" style={{ marginTop: "1rem", color: "#666" }}>
+          Le serveur démarre, cela peut prendre environ une minute…
+        </p>
+      )}
     </main>
   ) : (
     <div className="app">

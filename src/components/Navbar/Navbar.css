@@ -5,6 +5,10 @@
   padding: 10px 20px;
 }
 
+.navbar .logo {
+  width: 110px;
+}
+
 .navbar-right .navbar-auth-btns {
   display: flex;
   gap: 12px;

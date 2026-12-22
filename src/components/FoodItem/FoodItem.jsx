@@ -16,7 +16,7 @@ const FoodItem = ({
         <img className="food-item-image" src={image} alt="food-item-image" />
         {!cartItems[id] ? (
           <div className="food-item-counter-null">
-            <p>{`0 quantity`}</p>
+            <p>Ajouter</p>
 
             <img
               className="add"

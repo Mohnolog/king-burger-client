@@ -9,7 +9,7 @@ const DrinkDisplay = ({
 }) => {
   return (
     <div className="food-display" id="drink-display">
-      <h2>Top drinks</h2>
+      <h2>Nos boissons</h2>
       <div className="food-display-list">
         {/* Une seule accolade ici */}
         {(Array.isArray(drinksList) ? drinksList : []).map((item) => {

@@ -9,6 +9,7 @@
 }
 
 body {
+  font-family: "Outfit", sans-serif; /* index.css remet la police par défaut */
   min-height: 100vh;
 }
 

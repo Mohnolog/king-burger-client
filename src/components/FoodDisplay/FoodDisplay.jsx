@@ -4,7 +4,7 @@ import FoodItem from "../FoodItem/FoodItem";
 const FoodDisplay = ({ cartItems, burgersList, addToCart, removeFromCart }) => {
   return (
     <div className="food-display" id="food-display">
-      <h2>Top dishes</h2>
+      <h2>Nos burgers</h2>
       <div className="food-display-list">
         {/* ✅ Ajout de Array.isArray pour éviter le crash si la liste est indéfinie */}
         {(Array.isArray(burgersList) ? burgersList : []).map((item) => {
