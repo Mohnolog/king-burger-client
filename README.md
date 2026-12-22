@@ -73,7 +73,7 @@ client
 │  │  │  ├─ search_icon.png           
 │  │  │  ├─ selector_icon.png         
 │  │  │  └─ twitter_icon.png          
-│  │  └─ logo.png                     
+│  │  └─ logo.svg                     
 │  ├─ components                      
 │  │  ├─ Cart                         
 │  │  │  ├─ Cart.css                  

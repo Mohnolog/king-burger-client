@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220">
+  <!-- Logo inventé pour le projet : initiales KB posées sur des couches de burger -->
+  <rect width="220" height="220" rx="48" fill="#222222"/>
+  <g fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 42v78M98 42L50 84l50 36"/>
+    <path d="M128 42v78h24a21 21 0 0 0 0-42h-24M128 42h20a18 18 0 0 1 0 36"/>
+  </g>
+  <path d="M36 152q12-14 24.700 0t24.700 0 24.600 0 24.700 0 24.700 0 24.600 0" fill="none" stroke="#5fb346" stroke-width="10" stroke-linecap="round"/>
+  <rect x="32" y="164" width="156" height="10" rx="5" fill="#ffc53d"/>
+  <rect x="32" y="180" width="156" height="14" rx="7" fill="#e5502b"/>
+</svg>
